@@ -4,7 +4,7 @@ Spec-driven development for [pi](https://pi.dev) — plan small features in one 
 
 Installing this package gives you two things:
 
-1. **The `speclet` skill** — a structured workflow the agent follows: it drafts `.speclet/{feature}.md` (requirements, EARS-lite acceptance criteria, design notes, coding tasks), gets your explicit approval, executes the full checklist with validation, then reports the changed files and checks and asks whether to mark the speclet done, leave it in progress, or archive it.
+1. **The `speclet` skill** — a structured workflow the agent follows: it drafts `.speclet/{feature}.md` (requirements, EARS-lite acceptance criteria, design notes, coding tasks), gets your explicit approval, and works through the checklist in dependency order. If a task is blocked, the agent continues independent work and reports what remains. After validation, it reports the results without waiting for a reply. The speclet stays in progress until you confirm completion or request archiving.
 2. **The speclet TUI extension** — a live panel above the editor showing the active speclet's checklist, plus `/speclet` picker, details popup, and task inspector. Read-only; it never touches your spec files.
 
 ## Install
