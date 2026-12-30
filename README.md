@@ -44,13 +44,19 @@ pi install npm:@abianbiya/speclet
 
 ---
 
-## Standalone Pi Extensions
+### [agentgate](./agentgate/)
 
-### [Lean Memory](./lean-memory-pi/)
+Cross-model review gate for coding agents. Before an agent calls its work done, a different model family (Claude, Codex, Pi, Ollama or OpenAI) reviews the diff for correctness and security bugs and returns a `SHIP`, `WARN` or `BLOCK` verdict.
 
-Project-isolated memory with an explicit global layer, per-worktree facts/tasks/logs, scoped keyword search, and stable context snapshots. Reuses and credits the scratchpad/deletion helpers from **[pi-memory by Jay Zeng](https://github.com/jayzeng/pi-memory)**, preserving the upstream MIT license. Unrelated projects and legacy mixed archives are excluded from injection and search.
+**Workflow:** Check what will be sent → Review → Fix and recheck (2 rounds at most) → Report the verdict
 
-This is a separate Pi package (`pi install npm:@abianbiya/lean-memory`), not a skill and not automatically loaded by the collection's root manifest. See its [installation and duplicate-loading instructions](./lean-memory-pi/README.md).
+**Best for:** Non-trivial changes, especially auth, payments, database queries, migrations and concurrency.
+
+**Requires the AgentGate CLI** and at least one reviewer it can call. Reviews send your diff to that reviewer, which is usually an external service:
+
+```bash
+npm install -g @abianbiya/agentgate
+```
 
 ---
 

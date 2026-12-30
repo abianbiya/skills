@@ -1,0 +1,44 @@
+{
+  "name": "@abianbiya/agentgate",
+  "version": "0.2.0",
+  "description": "Cross-harness adversarial code and speclet review CLI (Claude Code, Codex, Pi, OpenAI/Ollama API).",
+  "type": "module",
+  "bin": {
+    "agentgate": "bin/agentgate.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "code-review",
+    "ai-agents",
+    "adversarial-review",
+    "claude-code",
+    "codex",
+    "pi",
+    "speclet"
+  ],
+  "author": "Muhamad Anbiya, M.Kom <hello@abianbiya.id>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abianbiya/skills.git",
+    "directory": "agentgate-cli"
+  },
+  "homepage": "https://github.com/abianbiya/skills/tree/main/agentgate-cli#readme",
+  "bugs": {
+    "url": "https://github.com/abianbiya/skills/issues"
+  }
+}
