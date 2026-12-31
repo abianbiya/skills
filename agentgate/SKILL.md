@@ -12,6 +12,9 @@ Never grade your own homework. Before finishing non-trivial code changes—espec
 - Whenever a `.speclet` / spec file defines acceptance criteria that must be verified against the diff.
 - Skip only for trivial one-line typo/comment edits.
 
+## Requirements
+The `agentgate` CLI must be installed (Node.js 20+). If `agentgate drivers` fails because the command is missing, ask the user before installing it: `npm install -g @abianbiya/agentgate`. At least one reviewer outside your own model family must show `OK`.
+
 ## Check Scope First
 Reviewers are usually external services, and redaction only catches common secret patterns, not personal or customer data. Before **every** review, including re-runs, read exactly what will be sent, removed lines included:
 - `working`: `git diff HEAD`, plus every file listed by `git ls-files --others --exclude-standard`
@@ -19,7 +22,9 @@ Reviewers are usually external services, and redaction only catches common secre
 - `<base>..HEAD`: `git diff <base>..HEAD` and the commit subjects in `git log --oneline <base>..HEAD`
 - the `--spec` file, if used
 
-If any of it is sensitive, do not send it: stop and ask the user. If it includes unrelated changes, stage only the task files and use `staged`; if the index already holds unrelated changes, ask the user first.
+If any of it is sensitive, do not send it: stop and ask the user. If it includes unrelated changes:
+- Uncommitted: stage only the task files and use `staged`. If the index already holds unrelated changes, ask the user first.
+- Committed: staging cannot separate them. Review each task-only commit range on its own (`<commit>~1..<commit>` for a single commit), and all of them must pass. If a commit mixes task and unrelated work, ask the user.
 
 ## Standard Agent Command
 Always exclude your own harness family with `--exclude-self` so another model family performs the audit:
@@ -48,7 +53,7 @@ Choose the range that covers the whole task:
    - `0` (`SHIP` or `WARN`): Passed if the review is complete. Address any obviously valid high-confidence `WARN` items if quick. After any such fix, re-run local tests and `agentgate review` on every affected range; this counts toward the round cap below. If the cap is reached, leave remaining `WARN` items unfixed and list them. Summarize the verdict for the final code in your report, and say so if any later change was not reviewed.
    - `2` (`BLOCK`, or `WARN` in strict mode): Inspect every `BLOCK` cluster, and every `WARN` cluster when `strict` is `true` (`file:line`, `claim`, `evidence`, `failure_scenario`, `fix_hint`). Verify against the real code, fix confirmed defects, re-run local tests, and re-run `agentgate review`.
    - `3` (`ERROR` / `INCOMPLETE`): If there is JSON, check `runs[].error` (e.g., unavailable driver or timeout) and retry once with an available independent driver from `agentgate drivers`. If there is only a plain `[agentgate] Error: ...` message (e.g., empty diff, missing spec file, bad option), correct the command and re-run.
-3. Re-run on a range that contains the fix: `working` for uncommitted fixes, or `staged` after re-staging them (repeat the scope check). Re-running `<base>..HEAD` with an uncommitted fix only reviews the old code again. A passing review of the fix alone does not clear a `BLOCK` on committed code: report it as unresolved until the fix is committed and the full `<base>..HEAD` range passes. Do not commit just to clear it unless the user asked for commits.
+3. Re-run on a range that contains the fix: `working` for uncommitted fixes, or `staged` after re-staging them (repeat the scope check). Re-running `<base>..HEAD` with an uncommitted fix only reviews the old code again. A passing review of the fix alone does not clear a `BLOCK` (or strict-mode `WARN`) on committed code: report it as unresolved until the fix is committed and the full `<base>..HEAD` range passes. Do not commit just to clear it unless the user asked for commits.
 4. **Hard cap: maximum 2 automated fix-and-recheck rounds.** If a `BLOCK` (or strict-mode `WARN`) persists after 2 rounds—or if you believe a finding is a false positive—stop looping and escalate the exact `cluster_id`, `file:line`, and your evidence to the user.
 
 ## Non-Negotiable Rules
