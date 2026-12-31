@@ -18,16 +18,6 @@ Spec-driven development orchestrator. Transforms a rough feature idea into struc
 
 ---
 
-### [laralag](./laralag/)
-
-Expert guide for the [Laralag](https://github.com/abianbiya/laralag) Laravel package — a CRUD generator and access management system. Gives an AI agent full awareness of the package conventions so it can generate modules, configure RBAC, manage menus, and work with the built-in settings system without constant hand-holding.
-
-**Covers:** `lag:module` / `lag:api` / `lag:migration` generators · RBAC (roles, permissions, scopes, session caching) · menu hierarchy · Config/ConfigGroup settings module · `setting()` helper · debugging permissions
-
-**Best for:** Any Laravel project using the Laralag package.
-
----
-
 ### [speclet](./speclet/)
 
 Lightweight spec-driven development for small features — one spec file (`.speclet/{feature}.md`) capturing requirements, EARS-lite acceptance criteria, design notes, and a coding checklist, with a single approval gate before any code is written.
