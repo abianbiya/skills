@@ -8,7 +8,7 @@ Built for [Claude Code](https://code.claude.com), [Pi](https://pi.dev) and other
 
 | I want to… | Use | Type |
 |---|---|---|
-| Plan and build an app or a larger feature | [SpecFlow](#specflow) | Skill, Pi package |
+| Plan and build an app or a larger feature | [Specflow](#specflow) | Skill, Pi package |
 | Plan a small feature or get a todo list to approve | [Speclet](#speclet) | Skill, Pi package |
 | Have a different AI model review my changes | [AgentGate](#agentgate) | Skill + CLI |
 | Find out what is filling up my context in Pi | [LLM Audit](#llm-audit) | Pi extension |
@@ -33,14 +33,20 @@ The agent writes a short spec and waits for your approval before it changes any 
 
 ---
 
-## SpecFlow
+## Specflow
 
 **Plan first, then build in steps you can see working.** For new apps and mid-to-large features.
 
-1. **Discover:** the agent interviews you about goals, users and behaviour.
-2. **Plan:** it writes requirements, a design and a task list for you to approve.
-3. **Build:** it works through the approved tasks and shows you the result.
-4. **Finish:** you mark the spec complete, archive it, or pick it up again later.
+```mermaid
+flowchart LR
+    A[Discover<br/>goals, users, behaviour] --> B[Plan<br/>requirements, design, tasks]
+    B --> C{You approve?}
+    C -- Changes --> B
+    C -- Yes --> D[Build<br/>task by task]
+    D --> E[Check<br/>see it working]
+    E -- More tasks --> D
+    E -- All done --> F[Finish<br/>complete or archive]
+```
 
 Specs are plain Markdown files in `.specflow/`, so you can read, edit and commit them.
 
@@ -53,23 +59,9 @@ pi install npm:@abianbiya/specflow             # Pi: skill + live progress panel
 
 ## Speclet
 
-**One file, one approval, then build.** For small features where SpecFlow would be too much.
+**One file, one approval, then build.** For small features where Specflow would be too much.
 
-Each feature gets a single file with its requirements, testable acceptance criteria, design notes and tasks:
-
-```markdown
----
-status: draft
----
-# Orders CSV Export
-
-### Acceptance Criteria
-- AC1: WHEN the user clicks Export, THE SYSTEM SHALL download the filtered orders as CSV.
-
-## Tasks
-- [ ] 1. Add the export endpoint
-  - Criteria: AC1
-```
+Each feature gets a single Markdown file in `.speclet/` with its requirements, testable acceptance criteria, design notes and tasks. The agent starts building only after you approve it.
 
 ```bash
 npx skills add abianbiya/skills -s speclet    # skill
